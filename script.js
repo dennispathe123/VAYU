@@ -243,3 +243,36 @@ for (let i = 0; i < content.length; i++) {
   addToSideBar(i);
 }
 setNotesContent(0);
+initializeWindow("settingsApp", "settingsAppheader", "settingsAppclose");
+
+document.querySelector("#settingsIcon").addEventListener("click", function() {
+  openWindow(document.querySelector("#settingsApp"));
+});
+// --- 11. Settings App Control Panel Logic ---
+var settingsThemeBtn = document.querySelector("#settingsThemeBtn");
+var isCyberpunkTheme = false;
+
+if (settingsThemeBtn) {
+  settingsThemeBtn.addEventListener("click", function() {
+    isCyberpunkTheme = !isCyberpunkTheme;
+    if (isCyberpunkTheme) {
+      // Cyberpunk Neon Green/Cyan Vibe
+      document.documentElement.style.setProperty('--accent-primary', '#00ffcc');
+      settingsThemeBtn.style.backgroundColor = "#00ffcc";
+      settingsThemeBtn.innerHTML = "Cyberpunk Active";
+    } else {
+      // Classic V.A.Y.U. Orange/Purple Vibe
+      document.documentElement.style.setProperty('--accent-primary', '#ff7f00');
+      settingsThemeBtn.style.backgroundColor = "#ff7f00";
+      settingsThemeBtn.innerHTML = "Swap Theme";
+    }
+  });
+}
+
+var settingsWpBtn = document.querySelector("#settingsWpBtn");
+if (settingsWpBtn) {
+  settingsWpBtn.addEventListener("click", function() {
+    currentWpIndex = (currentWpIndex + 1) % wallpapers.length;
+    document.querySelector("#osBody").style.backgroundImage = `url('${wallpapers[currentWpIndex]}')`;
+  });
+}

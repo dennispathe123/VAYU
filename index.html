@@ -23,6 +23,13 @@
         Loading time...
       </p>
     </div>
+    <!-- 7. Settings App Icon -->
+      <div id="settingsIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
+        <div style="width: 52px; height: 52px; border-radius: 14px; background-color: #262626; border: 2px solid #f5f5dc; display: flex; align-items: center; justify-content: center; color: #f5f5dc; font-size: 22px;">
+          ⚙️
+        </div>
+        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Settings</p>
+      </div>
 
     <!-- Desktop Apps Container -->
     <div id="desktopApps" style="padding-top: 64px; padding-left: 16px; display: flex; flex-direction: column; gap: 8px;">
@@ -122,6 +129,43 @@ Type 'help' to see available system commands.
         <div style="display: flex; gap: 8px; align-items: center; border-top: 1px solid #222; padding-top: 8px;">
           <span>guest@vayu:~$</span>
           <input type="text" id="terminalInput" autocomplete="off" style="flex-grow: 1; background: transparent; border: none; color: #00ff00; font-family: monospace; outline: none; font-size: 13px;">
+        </div>
+      </div>
+    </div>
+    <!-- 7. Settings App Window -->
+    <div class="window" id="settingsApp" style="top: 40%; left: 45%; display: none; width: 420px;">
+      <div class="windowheader" id="settingsAppheader">
+        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #ff7f00;">Settings.app</p>
+        <div class="closebutton" id="settingsAppclose" title="Close"></div>
+      </div>
+      <div style="background-color: #1a1a1a; margin: 8px; border-radius: 12px; padding: 18px; color: #f5f5dc; font-size: 13px;">
+        <h3 style="color: #bf40bf; margin-top: 0;">V.A.Y.U. Control Center</h3>
+        <p style="color: #aaa; margin-bottom: 16px;">Customize your operating system environment.</p>
+
+        <!-- Section 1: Accent Theme Switcher -->
+        <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <p style="margin: 0; font-weight: bold;">System Theme</p>
+            <p style="margin: 2px 0 0 0; font-size: 11px; color: #aaa;">Toggle color accent aesthetic</p>
+          </div>
+          <button id="settingsThemeBtn" style="background-color: #ff7f00; color: #0d0d0d; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px;">Swap Theme</button>
+        </div>
+
+        <!-- Section 2: Wallpaper Selector -->
+        <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <p style="margin: 0; font-weight: bold;">Desktop Background</p>
+            <p style="margin: 2px 0 0 0; font-size: 11px; color: #aaa;">Cycle wallpaper background</p>
+          </div>
+          <button id="settingsWpBtn" style="background-color: #bf40bf; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px;">Next Wallpaper</button>
+        </div>
+
+        <!-- Section 3: System Specs -->
+        <div style="background-color: #262626; padding: 12px; border-radius: 8px;">
+          <p style="margin: 0 0 6px 0; font-weight: bold; color: #ff7f00;">System Information</p>
+          <p style="margin: 2px 0; font-size: 12px; color: #ccc;"><strong>OS:</strong> V.A.Y.U. WebOS v1.2</p>
+          <p style="margin: 2px 0; font-size: 12px; color: #ccc;"><strong>User:</strong> Dennis</p>
+          <p style="margin: 2px 0; font-size: 12px; color: #ccc;"><strong>Core Status:</strong> Online & Fully Operational ⚡</p>
         </div>
       </div>
     </div>
