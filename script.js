@@ -331,3 +331,23 @@ if (settingsWpBtn) {
     document.querySelector("#osBody").style.backgroundImage = `url('${wallpapers[currentWpIndex]}')`;
   });
 }
+// --- Theme Switcher Engine ---
+var isNeonMode = false;
+var themeBtn = document.querySelector("#themeBtn");
+
+if (themeBtn) {
+  themeBtn.addEventListener("click", function() {
+    isNeonMode = !isNeonMode;
+    if (isNeonMode) {
+      document.documentElement.style.setProperty('--accent-primary', '#00ffcc');
+      document.documentElement.style.setProperty('--accent-secondary', '#ff00ff');
+      themeBtn.innerHTML = "🔥 Classic Mode";
+      themeBtn.style.borderColor = "#00ffcc";
+    } else {
+      document.documentElement.style.setProperty('--accent-primary', '#ff7f00');
+      document.documentElement.style.setProperty('--accent-secondary', '#bf40bf');
+      themeBtn.innerHTML = "⚡ Neon Mode";
+      themeBtn.style.borderColor = "rgba(255,255,255,0.15)";
+    }
+  });
+}

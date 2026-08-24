@@ -7,229 +7,285 @@
   </head>
   <body id="osBody" style="height: 100vh; margin: 0; overflow: hidden; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe');">
 
-    <!-- Top Bar with Live Clock & Wallpaper Switcher -->
+    <!-- Top Bar with Live Clock & Quick Controls -->
     <div class="topbar" id="top">
-      <p id="welcomeopen" class="pill os-name" style="cursor: pointer;">
-        V.A.Y.U.
-      </p>
-      <p class="pill vibe">
-        ⚡ Coding & Drawing 🎨
-      </p>
-      <!-- Wallpaper Switcher Button -->
-      <button id="wallpaperBtn" class="pill" style="background-color: rgba(191,64,191,0.3); border: 1px solid #bf40bf; color: #f5f5dc; cursor: pointer;">
-        🖼️ Switch Wallpaper
-      </button>
-      <p id="timeElement" class="pill time">
-        Loading time...
-      </p>
-    </div>
-    <!-- 7. Settings App Icon -->
-      <div id="settingsIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
-        <div style="width: 52px; height: 52px; border-radius: 14px; background-color: #262626; border: 2px solid #f5f5dc; display: flex; align-items: center; justify-content: center; color: #f5f5dc; font-size: 22px;">
-          ⚙️
-        </div>
-        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Settings</p>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <p id="welcomeopen" class="pill os-name" style="cursor: pointer;">
+          V.A.Y.U. OS
+        </p>
+        <span class="pill vibe" style="display: flex; align-items: center; gap: 6px;">
+          <span style="width: 8px; height: 8px; background-color: #00ffcc; border-radius: 50%; box-shadow: 0 0 8px #00ffcc;"></span> 
+          Coding & Drawing
+        </span>
       </div>
+      
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button id="wallpaperBtn" class="pill action-pill">
+          🖼️ Wallpaper
+        </button>
+        <button id="themeBtn" class="pill action-pill">
+          ⚡ Neon Mode
+        </button>
+        <p id="timeElement" class="pill time">
+          Loading time...
+        </p>
+      </div>
+    </div>
 
-    <!-- Desktop Apps Container -->
-    <div id="desktopApps" style="padding-top: 64px; padding-left: 16px; display: flex; flex-direction: column; gap: 8px;">
+    <!-- Desktop Apps Grid Container (Clean Alignment) -->
+    <div id="desktopApps" class="desktop-grid">
       
       <!-- Notes App Icon -->
-      <div id="notesIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
-        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c" alt="Notes Icon" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; border: 2px solid #ff7f00;">
-        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Logs</p>
+      <div id="notesIcon" class="desktop-icon">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c" alt="Notes Icon" class="icon-img">
+        <p class="icon-label">Logs</p>
       </div>
 
       <!-- Projects App Icon -->
-      <div id="projectsIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
-        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Projects Icon" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; border: 2px solid #bf40bf;">
-        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Projects</p>
+      <div id="projectsIcon" class="desktop-icon">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Projects Icon" class="icon-img" style="border-color: var(--accent-secondary);">
+        <p class="icon-label">Projects</p>
       </div>
 
-      <!-- 1. Terminal App Icon -->
-      <div id="terminalIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
-        <div style="width: 52px; height: 52px; border-radius: 14px; background-color: #000; border: 2px solid #00ff00; display: flex; align-items: center; justify-content: center; color: #00ff00; font-family: monospace; font-weight: bold; font-size: 16px;">
+      <!-- Terminal App Icon -->
+      <div id="terminalIcon" class="desktop-icon">
+        <div class="icon-badge" style="background-color: #0c0c0c; color: #00ff00; border-color: #00ff00;">
           >_
         </div>
-        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Terminal</p>
+        <p class="icon-label">Terminal</p>
       </div>
 
-      <!-- 4. Drawing Canvas App Icon -->
-      <div id="canvasIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
-        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f" alt="Canvas Icon" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; border: 2px solid #ff7f00;">
-        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Sketchpad</p>
+      <!-- Sketchpad App Icon -->
+      <div id="canvasIcon" class="desktop-icon">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f" alt="Canvas Icon" class="icon-img">
+        <p class="icon-label">Sketchpad</p>
+      </div>
+
+      <!-- Music Player Icon -->
+      <div id="musicIcon" class="desktop-icon">
+        <div class="icon-badge" style="background: linear-gradient(135deg, #bf40bf, #ff7f00); color: #fff;">
+          🎵
+        </div>
+        <p class="icon-label">Player</p>
+      </div>
+
+      <!-- Sticky Pad Icon -->
+      <div id="scratchIcon" class="desktop-icon">
+        <div class="icon-badge" style="background-color: #ffeb3b; color: #000; border-color: #fff;">
+          📝
+        </div>
+        <p class="icon-label">StickyPad</p>
+      </div>
+
+      <!-- Code Playground Icon -->
+      <div id="codeIcon" class="desktop-icon">
+        <div class="icon-badge" style="background-color: #1e1e1e; color: #ff7f00; border-color: #ff7f00;">
+          { }
+        </div>
+        <p class="icon-label">Playground</p>
+      </div>
+
+      <!-- Minigame Icon -->
+      <div id="gameIcon" class="desktop-icon">
+        <div class="icon-badge" style="background-color: #0c0c0c; color: #00ffcc; border-color: #00ffcc;">
+          ⚡
+        </div>
+        <p class="icon-label">Hacker.exe</p>
+      </div>
+
+      <!-- Settings Icon -->
+      <div id="settingsIcon" class="desktop-icon">
+        <div class="icon-badge" style="background-color: #262626; color: #f5f5dc; border-color: #f5f5dc;">
+          ⚙️
+        </div>
+        <p class="icon-label">Settings</p>
       </div>
 
     </div>
 
     <!-- Main Welcome Window -->
-    <div class="window" id="welcome" style="top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px;">
+    <div class="window" id="welcome" style="top: 50%; left: 50%; transform: translate(-50%, -50%); width: 420px;">
       <div class="windowheader" id="welcomeheader">
-        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #bf40bf;">Welcome.exe</p>
+        <p class="headertext" style="color: var(--accent-primary);">Welcome.exe</p>
         <div class="closebutton" id="welcomeclose" title="Close"></div>
       </div>
-      <div style="padding: 20px; text-align: center;">
-        <h1 style="color: #bf40bf; margin-top: 0; font-size: 28px; letter-spacing: 2px;">V.A.Y.U.</h1>
-        <h2 style="color: #f5f5dc; font-size: 14px; font-weight: normal; margin-bottom: 15px;">Personal Operating System</h2>
-        <img style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #ff7f00; margin-bottom: 12px;" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe" alt="Aesthetic Image" />
-        <p style="color: #f5f5dc; font-size: 13px; line-height: 1.5; background-color: #262626; padding: 10px; border-radius: 8px; margin-bottom: 15px;">
+      <div style="padding: 24px; text-align: center;">
+        <h1 style="color: var(--accent-primary); margin-top: 0; font-size: 30px; letter-spacing: 2px;">V.A.Y.U.</h1>
+        <h2 style="color: #f5f5dc; font-size: 14px; font-weight: normal; margin-bottom: 18px;">Personal Operating System</h2>
+        <img style="width: 95px; height: 95px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-primary); margin-bottom: 14px; box-shadow: 0 0 15px rgba(255,127,0,0.3);" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe" alt="Aesthetic Image" />
+        <p style="color: #e0e0e0; font-size: 13px; line-height: 1.6; background-color: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px; margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.05);">
           System initialized. Passionate about <strong>coding</strong> system architectures, building web portals, and expressing creativity through <strong>drawing</strong>.
         </p>
-        <div>
-          <a href="https://github.com" target="_blank" style="display: inline-block; background-color: #ff7f00; color: #0d0d0d; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; margin: 4px;">GitHub</a>
-          <a href="https://codechef.com" target="_blank" style="display: inline-block; background-color: #bf40bf; color: #f5f5dc; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; margin: 4px;">CodeChef</a>
+        <div style="display: flex; justify-content: center; gap: 8px;">
+          <a href="https://github.com" target="_blank" class="btn-primary">GitHub</a>
+          <a href="https://codechef.com" target="_blank" class="btn-secondary">CodeChef</a>
         </div>
       </div>
     </div>
 
     <!-- Notes App Window -->
-    <div class="window" id="notes" style="top: 55%; left: 45%; display: none; width: 560px;">
+    <div class="window" id="notes" style="top: 55%; left: 45%; display: none; width: 580px;">
       <div class="windowheader" id="notesheader">
-        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #ff7f00;">V.A.Y.U. Logs</p>
+        <p class="headertext" style="color: var(--accent-primary);">V.A.Y.U. Logs</p>
         <div class="closebutton" id="notesclose" title="Close"></div>
       </div>
-      <div style="background-color: #1a1a1a; margin: 8px; border-radius: 12px; height: 420px; padding: 16px; display: flex; gap: 16px;">
-        <div id="sidebar" style="background-color: #262626; width: 150px; padding: 10px; border-radius: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; border: 1px solid #333;"></div>
-        <div id="notesContentDisplay" style="flex-grow: 1; background-color: #121212; padding: 16px; border-radius: 10px; overflow-y: auto; color: #f5f5dc; border: 1px solid #333; font-size: 14px; line-height: 1.5;"></div>
+      <div style="background-color: rgba(15,15,15,0.95); margin: 8px; border-radius: 12px; height: 420px; padding: 16px; display: flex; gap: 16px;">
+        <div id="sidebar" style="background-color: rgba(255,255,255,0.03); width: 160px; padding: 10px; border-radius: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(255,255,255,0.05);"></div>
+        <div id="notesContentDisplay" style="flex-grow: 1; background-color: rgba(0,0,0,0.3); padding: 18px; border-radius: 10px; overflow-y: auto; color: #f5f5dc; border: 1px solid rgba(255,255,255,0.05); font-size: 14px; line-height: 1.6;"></div>
       </div>
     </div>
 
     <!-- Projects App Window -->
-    <div class="window" id="projects" style="top: 40%; left: 52%; display: none; width: 500px;">
+    <div class="window" id="projects" style="top: 40%; left: 52%; display: none; width: 520px;">
       <div class="windowheader" id="projectsheader">
-        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #bf40bf;">Projects.app</p>
+        <p class="headertext" style="color: var(--accent-primary);">Projects.app</p>
         <div class="closebutton" id="projectsclose" title="Close"></div>
       </div>
-      <div style="background-color: #1a1a1a; margin: 8px; border-radius: 12px; height: 400px; padding: 20px; overflow-y: auto; color: #f5f5dc;">
-        <h3 style="color: #bf40bf; margin-top: 0;">Featured Projects & Dev Stack</h3>
-        <p style="font-size: 13px; color: #bbb;">Explore what's running under the hood:</p>
-        <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; border-left: 3px solid #ff7f00;">
-          <h4 style="margin: 0 0 6px 0; color: #ff7f00;">V.A.Y.U. Assistant Architecture</h4>
-          <p style="margin: 0; font-size: 13px; line-height: 1.4;">A modular personal assistant split across frontend, backend, and core system components.</p>
+      <div style="background-color: rgba(15,15,15,0.95); margin: 8px; border-radius: 12px; height: 400px; padding: 20px; overflow-y: auto; color: #f5f5dc;">
+        <h3 style="color: var(--accent-primary); margin-top: 0;">Featured Projects & Dev Stack</h3>
+        <p style="font-size: 13px; color: #aaa; margin-bottom: 16px;">Explore what's running under the hood:</p>
+        <div class="card-box" style="border-left-color: var(--accent-primary);">
+          <h4 style="margin: 0 0 6px 0; color: var(--accent-primary);">V.A.Y.U. Assistant Architecture</h4>
+          <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #ccc;">A modular personal assistant split across frontend, backend, and core system components.</p>
         </div>
-        <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; border-left: 3px solid #bf40bf;">
-          <h4 style="margin: 0 0 6px 0; color: #bf40bf;">Web Portal Development</h4>
-          <p style="margin: 0; font-size: 13px; line-height: 1.4;">Dark-themed computer education portals built using HTML, CSS, JavaScript, and WordPress workflows.</p>
+        <div class="card-box" style="border-left-color: var(--accent-secondary);">
+          <h4 style="margin: 0 0 6px 0; color: var(--accent-secondary);">Web Portal Development</h4>
+          <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #ccc;">Dark-themed computer education portals built using HTML, CSS, JavaScript, and WordPress workflows.</p>
         </div>
       </div>
     </div>
 
-    <!-- 1. Terminal App Window -->
-    <div class="window" id="terminal" style="top: 35%; left: 35%; display: none; width: 480px;">
+    <!-- Terminal App Window -->
+    <div class="window" id="terminal" style="top: 35%; left: 35%; display: none; width: 500px;">
       <div class="windowheader" id="terminalheader">
-        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #00ff00; font-family: monospace;">bash - vayu-sh@os</p>
+        <p class="headertext" style="color: #00ff00; font-family: monospace;">bash - vayu-sh@os</p>
         <div class="closebutton" id="terminalclose" title="Close"></div>
       </div>
-      <div style="background-color: #0c0c0c; margin: 8px; border-radius: 12px; height: 320px; padding: 14px; display: flex; flex-direction: column; font-family: monospace; color: #00ff00;">
-        <div id="terminalOutput" style="flex-grow: 1; overflow-y: auto; font-size: 13px; line-height: 1.4; margin-bottom: 8px; white-space: pre-wrap;">
-V.A.Y.U. CLI v1.0.0
+      <div style="background-color: #080808; margin: 8px; border-radius: 12px; height: 340px; padding: 14px; display: flex; flex-direction: column; font-family: monospace; color: #00ff00;">
+        <div id="terminalOutput" style="flex-grow: 1; overflow-y: auto; font-size: 13px; line-height: 1.5; margin-bottom: 8px; white-space: pre-wrap;">V.A.Y.U. CLI v1.2.0
 Type 'help' to see available system commands.
 --------------------------------------------
         </div>
-        <div style="display: flex; gap: 8px; align-items: center; border-top: 1px solid #222; padding-top: 8px;">
-          <span>guest@vayu:~$</span>
-          <input type="text" id="terminalInput" autocomplete="off" style="flex-grow: 1; background: transparent; border: none; color: #00ff00; font-family: monospace; outline: none; font-size: 13px;">
+        <div style="display: flex; gap: 8px; align-items: center; border-top: 1px solid #1a1a1a; padding-top: 8px;">
+          <span style="color: #00ffcc;">guest@vayu:~$</span>
+          <input type="text" id="terminalInput" autocomplete="off" style="flex-grow: 1; background: transparent; border: none; color: #00ffcc; font-family: monospace; outline: none; font-size: 13px;">
         </div>
       </div>
     </div>
-    <!-- 7. Settings App Window -->
-    <div class="window" id="settingsApp" style="top: 40%; left: 45%; display: none; width: 420px;">
-      <div class="windowheader" id="settingsAppheader">
-        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #ff7f00;">Settings.app</p>
-        <div class="closebutton" id="settingsAppclose" title="Close"></div>
+
+    <!-- Drawing Canvas App Window -->
+    <div class="window" id="canvasApp" style="top: 30%; left: 40%; display: none; width: 440px;">
+      <div class="windowheader" id="canvasAppheader">
+        <p class="headertext" style="color: var(--accent-primary);">Sketchpad.app</p>
+        <div class="closebutton" id="canvasAppclose" title="Close"></div>
       </div>
-      <div style="background-color: #1a1a1a; margin: 8px; border-radius: 12px; padding: 18px; color: #f5f5dc; font-size: 13px;">
-        <h3 style="color: #bf40bf; margin-top: 0;">V.A.Y.U. Control Center</h3>
-        <p style="color: #aaa; margin-bottom: 16px;">Customize your operating system environment.</p>
-
-        <!-- Section 1: Accent Theme Switcher -->
-        <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
-          <div>
-            <p style="margin: 0; font-weight: bold;">System Theme</p>
-            <p style="margin: 2px 0 0 0; font-size: 11px; color: #aaa;">Toggle color accent aesthetic</p>
-          </div>
-          <button id="settingsThemeBtn" style="background-color: #ff7f00; color: #0d0d0d; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px;">Swap Theme</button>
-        </div>
-
-        <!-- Section 2: Wallpaper Selector -->
-        <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
-          <div>
-            <p style="margin: 0; font-weight: bold;">Desktop Background</p>
-            <p style="margin: 2px 0 0 0; font-size: 11px; color: #aaa;">Cycle wallpaper background</p>
-          </div>
-          <button id="settingsWpBtn" style="background-color: #bf40bf; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px;">Next Wallpaper</button>
-        </div>
-
-        <!-- Section 3: System Specs -->
-        <div style="background-color: #262626; padding: 12px; border-radius: 8px;">
-          <p style="margin: 0 0 6px 0; font-weight: bold; color: #ff7f00;">System Information</p>
-          <p style="margin: 2px 0; font-size: 12px; color: #ccc;"><strong>OS:</strong> V.A.Y.U. WebOS v1.2</p>
-          <p style="margin: 2px 0; font-size: 12px; color: #ccc;"><strong>User:</strong> Dennis</p>
-          <p style="margin: 2px 0; font-size: 12px; color: #ccc;"><strong>Core Status:</strong> Online & Fully Operational ⚡</p>
+      <div style="background-color: rgba(15,15,15,0.95); margin: 8px; border-radius: 12px; padding: 16px; text-align: center;">
+        <p style="margin: 0 0 10px 0; font-size: 12px; color: #aaa;">Click and drag inside the box to draw your concepts!</p>
+        <canvas id="sketchCanvas" width="400" height="260" style="background-color: #0c0c0c; border: 2px solid var(--accent-primary); border-radius: 8px; cursor: crosshair; box-shadow: inset 0 0 10px rgba(0,0,0,0.5);"></canvas>
+        <div style="margin-top: 10px;">
+          <button id="clearCanvasBtn" class="btn-danger">Clear Canvas</button>
         </div>
       </div>
     </div>
-<!-- 8. Code Playground App Icon -->
-      <div id="codeIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
-        <div style="width: 52px; height: 52px; border-radius: 14px; background-color: #1e1e1e; border: 2px solid #ff7f00; display: flex; align-items: center; justify-content: center; color: #ff7f00; font-size: 20px; font-family: monospace; font-weight: bold;">
-          { }
-        </div>
-        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Playground</p>
+
+    <!-- Music Player App Window -->
+    <div class="window" id="musicApp" style="top: 45%; left: 48%; display: none; width: 360px;">
+      <div class="windowheader" id="musicAppheader">
+        <p class="headertext" style="color: var(--accent-secondary);">VibePlayer.app</p>
+        <div class="closebutton" id="musicAppclose" title="Close"></div>
       </div>
-      <!-- 8. Code Playground App Window -->
-    <div class="window" id="codeApp" style="top: 38%; left: 48%; display: none; width: 480px;">
+      <div style="background-color: rgba(15,15,15,0.95); margin: 8px; border-radius: 12px; padding: 20px; text-align: center; color: #f5f5dc;">
+        <div class="music-disc">🎵</div>
+        <p id="trackTitle" style="font-weight: bold; margin: 0 0 4px 0; font-size: 15px;">Lo-Fi Coding Session #1</p>
+        <p id="trackArtist" style="font-size: 12px; color: #aaa; margin: 0 0 18px 0;">V.A.Y.U. Audio Engine</p>
+        <div style="display: flex; justify-content: center; gap: 10px;">
+          <button id="prevTrackBtn" class="media-btn">⏮</button>
+          <button id="playPauseBtn" class="media-btn" style="background-color: var(--accent-secondary); color: #fff; font-weight: bold; padding: 8px 24px;">Play</button>
+          <button id="nextTrackBtn" class="media-btn">⏭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Scratchpad Window -->
+    <div class="window" id="scratchApp" style="top: 50%; left: 52%; display: none; width: 320px;">
+      <div class="windowheader" id="scratchAppheader" style="background-color: #fbc02d;">
+        <p class="headertext" style="color: #000;">StickyPad.app</p>
+        <div class="closebutton" id="scratchAppclose" title="Close" style="background-color: #d32f2f;"></div>
+      </div>
+      <div style="background-color: #fffde7; margin: 8px; border-radius: 12px; padding: 14px; height: 240px; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+        <textarea id="scratchpadInput" placeholder="Type quick notes or temporary code ideas here..." style="flex-grow: 1; background: transparent; border: none; outline: none; resize: none; font-family: 'Segoe UI', sans-serif; font-size: 13px; color: #222;"></textarea>
+        <p style="margin: 4px 0 0 0; font-size: 10px; color: #666; text-align: right;">Auto-saves to memory</p>
+      </div>
+    </div>
+
+    <!-- Code Playground App Window -->
+    <div class="window" id="codeApp" style="top: 38%; left: 48%; display: none; width: 500px;">
       <div class="windowheader" id="codeAppheader">
-        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #ff7f00;">Playground.exe</p>
+        <p class="headertext" style="color: var(--accent-primary);">Playground.exe</p>
         <div class="closebutton" id="codeAppclose" title="Close"></div>
       </div>
-      <div style="background-color: #1e1e1e; margin: 8px; border-radius: 12px; padding: 16px; color: #f5f5dc; font-family: monospace; font-size: 13px;">
+      <div style="background-color: rgba(15,15,15,0.95); margin: 8px; border-radius: 12px; padding: 18px; color: #f5f5dc; font-family: monospace; font-size: 13px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-          <span style="color: #ff7f00; font-weight: bold;">// Snippet Sandbox</span>
-          <select id="snippetSelect" style="background-color: #2d2d2d; color: #f5f5dc; border: 1px solid #444; padding: 4px 8px; border-radius: 6px; font-family: monospace; outline: none; cursor: pointer;">
+          <span style="color: var(--accent-primary); font-weight: bold;">// Snippet Sandbox</span>
+          <select id="snippetSelect" style="background-color: #222; color: #f5f5dc; border: 1px solid #444; padding: 5px 10px; border-radius: 6px; font-family: monospace; outline: none; cursor: pointer;">
             <option value="js">JavaScript: OS Greeting</option>
             <option value="py">Python: System Core</option>
             <option value="cpp">C++: Competitive Logic</option>
           </select>
         </div>
-        <!-- 9. Hacker Clicker Minigame Icon -->
-      <div id="gameIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
-        <div style="width: 52px; height: 52px; border-radius: 14px; background-color: #0c0c0c; border: 2px solid #00ff00; display: flex; align-items: center; justify-content: center; color: #00ff00; font-size: 22px;">
-          ⚡
-        </div>
-        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Hacker.exe</p>
-      </div>
-      <!-- 9. Hacker Clicker Minigame Window -->
-    <div class="window" id="gameApp" style="top: 42%; left: 52%; display: none; width: 360px;">
-      <div class="windowheader" id="gameAppheader">
-        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #00ff00;">StardustMiner.exe</p>
-        <div class="closebutton" id="gameAppclose" title="Close"></div>
-      </div>
-      <div style="background-color: #121212; margin: 8px; border-radius: 12px; padding: 18px; text-align: center; color: #00ff00; font-family: monospace;">
-        <p style="margin: 0 0 4px 0; font-size: 12px; color: #888;">System Stardust Collector</p>
-        <h2 id="stardustScore" style="font-size: 36px; margin: 10px 0; color: #00ffcc; text-shadow: 0 0 10px rgba(0,255,204,0.4);">0</h2>
-        <p style="font-size: 11px; color: #aaa; margin-bottom: 16px;">Stardust Mined</p>
-        <button id="mineBtn" style="background-color: #00ffcc; color: #0d0d0d; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: monospace; font-size: 14px; box-shadow: 0 0 12px rgba(0,255,204,0.3); transition: transform 0.1s;">⚡ MINE BLOCK</button>
-      </div>
-    </div>
-        <!-- Code Editor Area -->
-        <textarea id="codeEditorArea" readonly style="width: 100%; height: 160px; background-color: #121212; color: #00ffcc; border: 1px solid #333; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 12px; resize: none; outline: none; box-sizing: border-box;"></textarea>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-          <button id="runCodeBtn" style="background-color: #ff7f00; color: #0d0d0d; border: none; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; font-family: sans-serif; font-size: 12px;">▶ Simulate Run</button>
+        <textarea id="codeEditorArea" readonly style="width: 100%; height: 160px; background-color: #0c0c0c; color: #00ffcc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; resize: none; outline: none; box-sizing: border-box;"></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+          <button id="runCodeBtn" class="btn-primary" style="font-family: sans-serif; font-size: 12px;">▶ Simulate Run</button>
           <span id="codeOutputStatus" style="font-size: 11px; color: #888;">Status: Ready</span>
         </div>
       </div>
     </div>
-    <!-- 4. Drawing Canvas App Window -->
-    <div class="window" id="canvasApp" style="top: 30%; left: 40%; display: none; width: 440px;">
-      <div class="windowheader" id="canvasAppheader">
-        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #ff7f00;">Sketchpad.app</p>
-        <div class="closebutton" id="canvasAppclose" title="Close"></div>
+
+    <!-- Hacker Minigame Window -->
+    <div class="window" id="gameApp" style="top: 42%; left: 52%; display: none; width: 380px;">
+      <div class="windowheader" id="gameAppheader">
+        <p class="headertext" style="color: #00ffcc;">StardustMiner.exe</p>
+        <div class="closebutton" id="gameAppclose" title="Close"></div>
       </div>
-      <div style="background-color: #1a1a1a; margin: 8px; border-radius: 12px; padding: 14px; text-align: center;">
-        <p style="margin: 0 0 8px 0; font-size: 12px; color: #aaa;">Click and drag inside the box to draw your concepts!</p>
-        <canvas id="sketchCanvas" width="400" height="260" style="background-color: #121212; border: 2px solid #ff7f00; border-radius: 8px; cursor: crosshair;"></canvas>
-        <div style="margin-top: 8px;">
-          <button id="clearCanvasBtn" style="background-color: #ff5f56; color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px;">Clear Canvas</button>
+      <div style="background-color: rgba(12,12,12,0.95); margin: 8px; border-radius: 12px; padding: 22px; text-align: center; color: #00ffcc; font-family: monospace;">
+        <p style="margin: 0 0 4px 0; font-size: 12px; color: #888;">System Stardust Collector</p>
+        <h2 id="stardustScore" style="font-size: 42px; margin: 12px 0; color: #00ffcc; text-shadow: 0 0 15px rgba(0,255,204,0.5);">0</h2>
+        <p style="font-size: 11px; color: #aaa; margin-bottom: 20px;">Stardust Mined</p>
+        <button id="mineBtn" class="btn-neon">⚡ MINE BLOCK</button>
+      </div>
+    </div>
+
+    <!-- Settings App Window -->
+    <div class="window" id="settingsApp" style="top: 40%; left: 45%; display: none; width: 440px;">
+      <div class="windowheader" id="settingsAppheader">
+        <p class="headertext" style="color: var(--accent-primary);">Settings.app</p>
+        <div class="closebutton" id="settingsAppclose" title="Close"></div>
+      </div>
+      <div style="background-color: rgba(15,15,15,0.95); margin: 8px; border-radius: 12px; padding: 20px; color: #f5f5dc; font-size: 13px;">
+        <h3 style="color: var(--accent-primary); margin-top: 0;">V.A.Y.U. Control Center</h3>
+        <p style="color: #aaa; margin-bottom: 18px;">Customize your operating system environment.</p>
+
+        <div class="setting-row">
+          <div>
+            <p style="margin: 0; font-weight: bold;">System Theme</p>
+            <p style="margin: 2px 0 0 0; font-size: 11px; color: #aaa;">Toggle color accent aesthetic</p>
+          </div>
+          <button id="settingsThemeBtn" class="btn-primary" style="padding: 6px 14px; font-size: 12px;">Swap Theme</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <p style="margin: 0; font-weight: bold;">Desktop Background</p>
+            <p style="margin: 2px 0 0 0; font-size: 11px; color: #aaa;">Cycle wallpaper background</p>
+          </div>
+          <button id="settingsWpBtn" class="btn-secondary" style="padding: 6px 14px; font-size: 12px;">Next Wallpaper</button>
+        </div>
+
+        <div style="background-color: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+          <p style="margin: 0 0 6px 0; font-weight: bold; color: var(--accent-primary);">System Information</p>
+          <p style="margin: 2px 0; font-size: 12px; color: #ccc;"><strong>OS:</strong> V.A.Y.U. WebOS v1.5</p>
+          <p style="margin: 2px 0; font-size: 12px; color: #ccc;"><strong>User:</strong> Dennis</p>
+          <p style="margin: 2px 0; font-size: 12px; color: #ccc;"><strong>Core Status:</strong> Online & Fully Operational ⚡</p>
         </div>
       </div>
     </div>
