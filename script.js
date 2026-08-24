@@ -238,6 +238,41 @@ function addToSideBar(index) {
   });
   sidebar.appendChild(newDiv);
 }
+initializeWindow("codeApp", "codeAppheader", "codeAppclose");
+
+document.querySelector("#codeIcon").addEventListener("click", function() {
+  openWindow(document.querySelector("#codeApp"));
+});
+// --- 12. Code Playground Logic ---
+var snippets = {
+  js: `// V.A.Y.U. OS Core Module\nfunction initializeOS() {\n  console.log("Loading V.A.Y.U. Desktop...");\n  return "System Online ⚡";\n}\ninitializeOS();`,
+  py: `# V.A.Y.U. Backend Script\ndef calculate_stardust(hours, intensity):\n    total = hours * intensity\n    return f"Total Stardust Earned: {total}"\n\nprint(calculate_stardust(15, 100))`,
+  cpp: `// Competitive Programming Snippet\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "V.A.Y.U. compiled successfully!" << endl;\n    return 0;\n}`
+};
+
+var codeEditorArea = document.querySelector("#codeEditorArea");
+var snippetSelect = document.querySelector("#snippetSelect");
+var runCodeBtn = document.querySelector("#runCodeBtn");
+var codeOutputStatus = document.querySelector("#codeOutputStatus");
+
+// Load default snippet
+codeEditorArea.value = snippets.js;
+
+snippetSelect.addEventListener("change", function() {
+  var selected = snippetSelect.value;
+  codeEditorArea.value = snippets[selected] || "";
+  codeOutputStatus.innerHTML = "Status: Ready";
+  codeOutputStatus.style.color = "#888";
+});
+
+runCodeBtn.addEventListener("click", function() {
+  codeOutputStatus.innerHTML = "Status: Executing compiled bytecode...";
+  codeOutputStatus.style.color = "#00ffcc";
+  setTimeout(function() {
+    codeOutputStatus.innerHTML = "Status: Execution successful (Exit code 0)";
+    codeOutputStatus.style.color = "#00ff00";
+  }, 600);
+});
 
 for (let i = 0; i < content.length; i++) {
   addToSideBar(i);

@@ -169,7 +169,36 @@ Type 'help' to see available system commands.
         </div>
       </div>
     </div>
-
+<!-- 8. Code Playground App Icon -->
+      <div id="codeIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
+        <div style="width: 52px; height: 52px; border-radius: 14px; background-color: #1e1e1e; border: 2px solid #ff7f00; display: flex; align-items: center; justify-content: center; color: #ff7f00; font-size: 20px; font-family: monospace; font-weight: bold;">
+          { }
+        </div>
+        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Playground</p>
+      </div>
+      <!-- 8. Code Playground App Window -->
+    <div class="window" id="codeApp" style="top: 38%; left: 48%; display: none; width: 480px;">
+      <div class="windowheader" id="codeAppheader">
+        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #ff7f00;">Playground.exe</p>
+        <div class="closebutton" id="codeAppclose" title="Close"></div>
+      </div>
+      <div style="background-color: #1e1e1e; margin: 8px; border-radius: 12px; padding: 16px; color: #f5f5dc; font-family: monospace; font-size: 13px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span style="color: #ff7f00; font-weight: bold;">// Snippet Sandbox</span>
+          <select id="snippetSelect" style="background-color: #2d2d2d; color: #f5f5dc; border: 1px solid #444; padding: 4px 8px; border-radius: 6px; font-family: monospace; outline: none; cursor: pointer;">
+            <option value="js">JavaScript: OS Greeting</option>
+            <option value="py">Python: System Core</option>
+            <option value="cpp">C++: Competitive Logic</option>
+          </select>
+        </div>
+        <!-- Code Editor Area -->
+        <textarea id="codeEditorArea" readonly style="width: 100%; height: 160px; background-color: #121212; color: #00ffcc; border: 1px solid #333; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 12px; resize: none; outline: none; box-sizing: border-box;"></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+          <button id="runCodeBtn" style="background-color: #ff7f00; color: #0d0d0d; border: none; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; font-family: sans-serif; font-size: 12px;">▶ Simulate Run</button>
+          <span id="codeOutputStatus" style="font-size: 11px; color: #888;">Status: Ready</span>
+        </div>
+      </div>
+    </div>
     <!-- 4. Drawing Canvas App Window -->
     <div class="window" id="canvasApp" style="top: 30%; left: 40%; display: none; width: 440px;">
       <div class="windowheader" id="canvasAppheader">
