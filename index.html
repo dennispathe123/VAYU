@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>V.A.Y.U. - Personal OS</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+  </head>
+  <body style="height: 100vh; margin: 0; overflow: hidden; background-size: cover; background-position: center;">
+
+    <!-- Top Bar with Live Clock -->
+    <div class="topbar" id="top">
+      <p id="welcomeopen" class="pill os-name" style="cursor: pointer;">
+        V.A.Y.U.
+      </p>
+      <p class="pill vibe">
+        ⚡ Coding & Drawing 🎨
+      </p>
+      <p id="timeElement" class="pill time">
+        Loading time...
+      </p>
+    </div>
+
+    <!-- Desktop Apps Container -->
+    <div id="desktopApps" style="padding-top: 64px; padding-left: 16px; display: flex; flex-direction: column; gap: 8px;">
+      
+      <!-- Notes App Desktop Icon -->
+      <div id="notesIcon" style="text-align: center; padding: 12px; filter: drop-shadow(0 0 8px rgba(0,0,0,0.5)); width: 80px; cursor: pointer;">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c" alt="Notes Icon" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 2px solid #ff7f00;">
+        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 12px; font-weight: bold;">Logs</p>
+      </div>
+
+      <!-- New Projects App Desktop Icon -->
+      <div id="projectsIcon" style="text-align: center; padding: 12px; filter: drop-shadow(0 0 8px rgba(0,0,0,0.5)); width: 80px; cursor: pointer;">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Projects Icon" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 2px solid #bf40bf;">
+        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 12px; font-weight: bold;">Projects</p>
+      </div>
+
+    </div>
+
+    <!-- Main Welcome Window -->
+    <div class="window" id="welcome" style="top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px;">
+      <div class="windowheader" id="welcomeheader">
+        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #bf40bf;">Welcome.exe</p>
+        <div class="closebutton" id="welcomeclose" title="Close"></div>
+      </div>
+      <div style="padding: 20px; text-align: center;">
+        <h1 style="color: #bf40bf; margin-top: 0; font-size: 28px; letter-spacing: 2px;">V.A.Y.U.</h1>
+        <h2 style="color: #f5f5dc; font-size: 14px; font-weight: normal; margin-bottom: 15px;">Personal Operating System</h2>
+        <img style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #ff7f00; margin-bottom: 12px;" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe" alt="Aesthetic Image" />
+        <p style="color: #f5f5dc; font-size: 13px; line-height: 1.5; background-color: #262626; padding: 10px; border-radius: 8px; margin-bottom: 15px;">
+          System initialized. Passionate about <strong>coding</strong> system architectures, building web portals, and expressing creativity through <strong>drawing</strong>.
+        </p>
+        <div>
+          <a href="https://github.com" target="_blank" style="display: inline-block; background-color: #ff7f00; color: #0d0d0d; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; margin: 4px;">GitHub</a>
+          <a href="https://codechef.com" target="_blank" style="display: inline-block; background-color: #bf40bf; color: #f5f5dc; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; margin: 4px;">CodeChef</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes App Window -->
+    <div class="window" id="notes" style="top: 55%; left: 45%; display: none; width: 560px;">
+      <div class="windowheader" id="notesheader">
+        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #ff7f00;">V.A.Y.U. Logs</p>
+        <div class="closebutton" id="notesclose" title="Close"></div>
+      </div>
+      <div style="background-color: #1a1a1a; margin: 8px; border-radius: 12px; height: 420px; padding: 16px; display: flex; gap: 16px;">
+        <div id="sidebar" style="background-color: #262626; width: 150px; padding: 10px; border-radius: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; border: 1px solid #333;"></div>
+        <div id="notesContentDisplay" style="flex-grow: 1; background-color: #121212; padding: 16px; border-radius: 10px; overflow-y: auto; color: #f5f5dc; border: 1px solid #333; font-size: 14px; line-height: 1.5;"></div>
+      </div>
+    </div>
+
+    <!-- Second App Window: Projects Showcase (Hidden by default) -->
+    <div class="window" id="projects" style="top: 40%; left: 52%; display: none; width: 500px;">
+      <div class="windowheader" id="projectsheader">
+        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #bf40bf;">Projects.app</p>
+        <div class="closebutton" id="projectsclose" title="Close"></div>
+      </div>
+      <div style="background-color: #1a1a1a; margin: 8px; border-radius: 12px; height: 400px; padding: 20px; overflow-y: auto; color: #f5f5dc;">
+        <h3 style="color: #bf40bf; margin-top: 0;">Featured Projects & Dev Stack</h3>
+        <p style="font-size: 13px; color: #bbb;">Explore what's running under the hood:</p>
+        
+        <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; border-left: 3px solid #ff7f00;">
+          <h4 style="margin: 0 0 6px 0; color: #ff7f00;">V.A.Y.U. Assistant Architecture</h4>
+          <p style="margin: 0; font-size: 13px; line-height: 1.4;">A modular personal assistant split across frontend, backend, and core system components.</p>
+        </div>
+
+        <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; border-left: 3px solid #bf40bf;">
+          <h4 style="margin: 0 0 6px 0; color: #bf40bf;">Web Portal Development</h4>
+          <p style="margin: 0; font-size: 13px; line-height: 1.4;">Dark-themed computer education portals built using HTML, CSS, JavaScript, and WordPress workflows.</p>
+        </div>
+
+        <div style="background-color: #262626; padding: 12px; border-radius: 8px; border-left: 3px solid #f5f5dc;">
+          <h4 style="margin: 0 0 6px 0; color: #f5f5dc;">Competitive Programming & Apps</h4>
+          <p style="margin: 0; font-size: 13px; line-height: 1.4;">Algorithm problem-solving logs via CodeChef and Python desktop apps featuring SQLite3 and Matplotlib.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
