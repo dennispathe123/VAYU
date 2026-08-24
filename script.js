@@ -10,7 +10,22 @@ setInterval(updateTime, 1000);
 updateTime();
 
 
-// --- 2. Window Management & Z-Index Layering ---
+// --- 2. Wallpaper Switcher Logic ---
+var wallpapers = [
+  "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe", // Abstract Dark/Orange
+  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e", // Beach / Scenic Vibe
+  "https://images.unsplash.com/photo-1518770660439-4636190af475", // Circuit / Tech Vibe
+  "https://images.unsplash.com/photo-1579546929518-9e396f3cc809"  // Gradient Abstract
+];
+var currentWpIndex = 0;
+
+document.querySelector("#wallpaperBtn").addEventListener("click", function() {
+  currentWpIndex = (currentWpIndex + 1) % wallpapers.length;
+  document.querySelector("#osBody").style.backgroundImage = `url('${wallpapers[currentWpIndex]}')`;
+});
+
+
+// --- 3. Window Management & Z-Index Layering ---
 var biggestIndex = 1;
 var topBar = document.querySelector("#top");
 
@@ -46,12 +61,14 @@ function initializeWindow(windowId, headerId, closeId) {
   });
 }
 
-// Initialize all windows (Welcome, Notes, and Projects)
+// Initialize all windows
 initializeWindow("welcome", "welcomeheader", "welcomeclose");
 initializeWindow("notes", "notesheader", "notesclose");
 initializeWindow("projects", "projectsheader", "projectsclose");
+initializeWindow("terminal", "terminalheader", "terminalclose");
+initializeWindow("canvasApp", "canvasAppheader", "canvasAppclose");
 
-// Hook up opening triggers for icons and top bar
+// Hook up icon open triggers
 document.querySelector("#welcomeopen").addEventListener("click", function() {
   openWindow(document.querySelector("#welcome"));
 });
@@ -64,8 +81,16 @@ document.querySelector("#projectsIcon").addEventListener("click", function() {
   openWindow(document.querySelector("#projects"));
 });
 
+document.querySelector("#terminalIcon").addEventListener("click", function() {
+  openWindow(document.querySelector("#terminal"));
+});
 
-// --- 3. Window Dragging Function ---
+document.querySelector("#canvasIcon").addEventListener("click", function() {
+  openWindow(document.querySelector("#canvasApp"));
+});
+
+
+// --- 4. Window Dragging Function ---
 function dragElement(element) {
   var initialX = 0, initialY = 0, currentX = 0, currentY = 0;
 
@@ -104,34 +129,92 @@ function dragElement(element) {
 }
 
 
-// --- 4. Dynamic Content App Array Logic (Notes App) ---
+// --- 5. Terminal App Command Logic ---
+var termInput = document.querySelector("#terminalInput");
+var termOutput = document.querySelector("#terminalOutput");
+
+termInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    var cmd = termInput.value.trim().toLowerCase();
+    termOutput.innerHTML += `\nguest@vayu:~$ ${termInput.value}\n`;
+
+    if (cmd === "help") {
+      termOutput.innerHTML += `Available commands:\n  bio      - Learn about Dennis\n  skills   - List technical stack\n  projects - View V.A.Y.U. modules\n  clear    - Clear terminal screen\n`;
+    } else if (cmd === "bio") {
+      termOutput.innerHTML += `Dennis: 10th-standard student in Maharashtra, passionate about systems programming and AI.\n`;
+    } else if (cmd === "skills") {
+      termOutput.innerHTML += `Languages/Tech: Python, HTML/CSS/JavaScript, SQL, C, Arduino, Linux/Hyprland.\n`;
+    } else if (cmd === "projects") {
+      termOutput.innerHTML += `Active Project: V.A.Y.U. Personal Operating System.\n`;
+    } else if (cmd === "clear") {
+      termOutput.innerHTML = "";
+    } else if (cmd !== "") {
+      termOutput.innerHTML += `Command not recognized: '${cmd}'. Type 'help' for options.\n`;
+    }
+
+    termInput.value = "";
+    termOutput.scrollTop = termOutput.scrollHeight;
+  }
+});
+
+
+// --- 6. Drawing Canvas (Sketchpad) Logic ---
+var canvas = document.querySelector("#sketchCanvas");
+var ctx = canvas.getContext("2d");
+var isDrawing = false;
+
+ctx.strokeStyle = "#ff7f00";
+ctx.lineWidth = 3;
+ctx.lineCap = "round";
+
+canvas.addEventListener("mousedown", function(e) {
+  isDrawing = true;
+  ctx.beginPath();
+  var rect = canvas.getBoundingClientRect();
+  ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+});
+
+canvas.addEventListener("mousemove", function(e) {
+  if (!isDrawing) return;
+  var rect = canvas.getBoundingClientRect();
+  ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+  ctx.stroke();
+});
+
+canvas.addEventListener("mouseup", function() {
+  isDrawing = false;
+});
+
+canvas.addEventListener("mouseleave", function() {
+  isDrawing = false;
+});
+
+document.querySelector("#clearCanvasBtn").addEventListener("click", function() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
+
+
+// --- 7. Notes App Content Array ---
 var content = [
   {
     title: "System Overview",
-    date: "08/18/2026",
+    date: "08/24/2026",
     content: `
       <h3 style="color: #bf40bf; margin-top: 0;">Welcome to V.A.Y.U. Logs</h3>
       <p contenteditable="true">
         This is your custom application module running inside <strong>V.A.Y.U. OS</strong>. 
-        You can log your daily coding architectures, project roadmaps, and drawing concepts right here.
+        Explore the new Terminal, Sketchpad, and Wallpaper Switcher features!
       </p>
-      <blockquote style="background-color: #1f1f1f; padding: 12px; border-left: 3px solid #ff7f00; margin: 10px 0;" contenteditable="true">
-        <i>"Code is like humor. When you have to explain it, it’s bad."</i>
-      </blockquote>
     `
   },
   {
     title: "Coding & Drawing",
-    date: "08/18/2026",
+    date: "08/24/2026",
     content: `
       <h3 style="color: #ff7f00; margin-top: 0;">Creative Stack & Logic</h3>
       <p contenteditable="true">
-        Blending technical structure with creative expression:
+        Blending technical structure with creative expression.
       </p>
-      <ul contenteditable="true">
-        <li><strong>Coding:</strong> Python, HTML, CSS, JavaScript, SQL.</li>
-        <li><strong>Drawing:</strong> Visual layout prototyping & UI concept art.</li>
-      </ul>
     `
   }
 ];
@@ -144,18 +227,15 @@ function setNotesContent(index) {
 function addToSideBar(index) {
   var sidebar = document.querySelector("#sidebar");
   var note = content[index];
-  
   var newDiv = document.createElement("div");
   newDiv.className = "sidebar-item";
   newDiv.innerHTML = `
     <p style="margin: 0px; font-weight: bold; color: #f5f5dc; font-size: 13px;">${note.title}</p>
     <p style="font-size: 11px; margin: 2px 0 0 0; color: #888;">${note.date}</p>
   `;
-
   newDiv.addEventListener("click", function() {
     setNotesContent(index);
   });
-
   sidebar.appendChild(newDiv);
 }
 

@@ -5,9 +5,9 @@
     <title>V.A.Y.U. - Personal OS</title>
     <link rel="stylesheet" type="text/css" href="style.css">
   </head>
-  <body style="height: 100vh; margin: 0; overflow: hidden; background-size: cover; background-position: center;">
+  <body id="osBody" style="height: 100vh; margin: 0; overflow: hidden; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe');">
 
-    <!-- Top Bar with Live Clock -->
+    <!-- Top Bar with Live Clock & Wallpaper Switcher -->
     <div class="topbar" id="top">
       <p id="welcomeopen" class="pill os-name" style="cursor: pointer;">
         V.A.Y.U.
@@ -15,6 +15,10 @@
       <p class="pill vibe">
         ⚡ Coding & Drawing 🎨
       </p>
+      <!-- Wallpaper Switcher Button -->
+      <button id="wallpaperBtn" class="pill" style="background-color: rgba(191,64,191,0.3); border: 1px solid #bf40bf; color: #f5f5dc; cursor: pointer;">
+        🖼️ Switch Wallpaper
+      </button>
       <p id="timeElement" class="pill time">
         Loading time...
       </p>
@@ -23,16 +27,30 @@
     <!-- Desktop Apps Container -->
     <div id="desktopApps" style="padding-top: 64px; padding-left: 16px; display: flex; flex-direction: column; gap: 8px;">
       
-      <!-- Notes App Desktop Icon -->
-      <div id="notesIcon" style="text-align: center; padding: 12px; filter: drop-shadow(0 0 8px rgba(0,0,0,0.5)); width: 80px; cursor: pointer;">
-        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c" alt="Notes Icon" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 2px solid #ff7f00;">
-        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 12px; font-weight: bold;">Logs</p>
+      <!-- Notes App Icon -->
+      <div id="notesIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c" alt="Notes Icon" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; border: 2px solid #ff7f00;">
+        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Logs</p>
       </div>
 
-      <!-- New Projects App Desktop Icon -->
-      <div id="projectsIcon" style="text-align: center; padding: 12px; filter: drop-shadow(0 0 8px rgba(0,0,0,0.5)); width: 80px; cursor: pointer;">
-        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Projects Icon" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 2px solid #bf40bf;">
-        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 12px; font-weight: bold;">Projects</p>
+      <!-- Projects App Icon -->
+      <div id="projectsIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Projects Icon" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; border: 2px solid #bf40bf;">
+        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Projects</p>
+      </div>
+
+      <!-- 1. Terminal App Icon -->
+      <div id="terminalIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
+        <div style="width: 52px; height: 52px; border-radius: 14px; background-color: #000; border: 2px solid #00ff00; display: flex; align-items: center; justify-content: center; color: #00ff00; font-family: monospace; font-weight: bold; font-size: 16px;">
+          >_
+        </div>
+        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Terminal</p>
+      </div>
+
+      <!-- 4. Drawing Canvas App Icon -->
+      <div id="canvasIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f" alt="Canvas Icon" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; border: 2px solid #ff7f00;">
+        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Sketchpad</p>
       </div>
 
     </div>
@@ -69,7 +87,7 @@
       </div>
     </div>
 
-    <!-- Second App Window: Projects Showcase (Hidden by default) -->
+    <!-- Projects App Window -->
     <div class="window" id="projects" style="top: 40%; left: 52%; display: none; width: 500px;">
       <div class="windowheader" id="projectsheader">
         <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #bf40bf;">Projects.app</p>
@@ -78,20 +96,47 @@
       <div style="background-color: #1a1a1a; margin: 8px; border-radius: 12px; height: 400px; padding: 20px; overflow-y: auto; color: #f5f5dc;">
         <h3 style="color: #bf40bf; margin-top: 0;">Featured Projects & Dev Stack</h3>
         <p style="font-size: 13px; color: #bbb;">Explore what's running under the hood:</p>
-        
         <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; border-left: 3px solid #ff7f00;">
           <h4 style="margin: 0 0 6px 0; color: #ff7f00;">V.A.Y.U. Assistant Architecture</h4>
           <p style="margin: 0; font-size: 13px; line-height: 1.4;">A modular personal assistant split across frontend, backend, and core system components.</p>
         </div>
-
         <div style="background-color: #262626; padding: 12px; border-radius: 8px; margin-bottom: 12px; border-left: 3px solid #bf40bf;">
           <h4 style="margin: 0 0 6px 0; color: #bf40bf;">Web Portal Development</h4>
           <p style="margin: 0; font-size: 13px; line-height: 1.4;">Dark-themed computer education portals built using HTML, CSS, JavaScript, and WordPress workflows.</p>
         </div>
+      </div>
+    </div>
 
-        <div style="background-color: #262626; padding: 12px; border-radius: 8px; border-left: 3px solid #f5f5dc;">
-          <h4 style="margin: 0 0 6px 0; color: #f5f5dc;">Competitive Programming & Apps</h4>
-          <p style="margin: 0; font-size: 13px; line-height: 1.4;">Algorithm problem-solving logs via CodeChef and Python desktop apps featuring SQLite3 and Matplotlib.</p>
+    <!-- 1. Terminal App Window -->
+    <div class="window" id="terminal" style="top: 35%; left: 35%; display: none; width: 480px;">
+      <div class="windowheader" id="terminalheader">
+        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #00ff00; font-family: monospace;">bash - vayu-sh@os</p>
+        <div class="closebutton" id="terminalclose" title="Close"></div>
+      </div>
+      <div style="background-color: #0c0c0c; margin: 8px; border-radius: 12px; height: 320px; padding: 14px; display: flex; flex-direction: column; font-family: monospace; color: #00ff00;">
+        <div id="terminalOutput" style="flex-grow: 1; overflow-y: auto; font-size: 13px; line-height: 1.4; margin-bottom: 8px; white-space: pre-wrap;">
+V.A.Y.U. CLI v1.0.0
+Type 'help' to see available system commands.
+--------------------------------------------
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; border-top: 1px solid #222; padding-top: 8px;">
+          <span>guest@vayu:~$</span>
+          <input type="text" id="terminalInput" autocomplete="off" style="flex-grow: 1; background: transparent; border: none; color: #00ff00; font-family: monospace; outline: none; font-size: 13px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Drawing Canvas App Window -->
+    <div class="window" id="canvasApp" style="top: 30%; left: 40%; display: none; width: 440px;">
+      <div class="windowheader" id="canvasAppheader">
+        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #ff7f00;">Sketchpad.app</p>
+        <div class="closebutton" id="canvasAppclose" title="Close"></div>
+      </div>
+      <div style="background-color: #1a1a1a; margin: 8px; border-radius: 12px; padding: 14px; text-align: center;">
+        <p style="margin: 0 0 8px 0; font-size: 12px; color: #aaa;">Click and drag inside the box to draw your concepts!</p>
+        <canvas id="sketchCanvas" width="400" height="260" style="background-color: #121212; border: 2px solid #ff7f00; border-radius: 8px; cursor: crosshair;"></canvas>
+        <div style="margin-top: 8px;">
+          <button id="clearCanvasBtn" style="background-color: #ff5f56; color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px;">Clear Canvas</button>
         </div>
       </div>
     </div>
@@ -99,4 +144,3 @@
     <script src="script.js"></script>
   </body>
 </html>
-
