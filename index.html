@@ -191,6 +191,26 @@ Type 'help' to see available system commands.
             <option value="cpp">C++: Competitive Logic</option>
           </select>
         </div>
+        <!-- 9. Hacker Clicker Minigame Icon -->
+      <div id="gameIcon" style="text-align: center; padding: 10px; width: 80px; cursor: pointer;">
+        <div style="width: 52px; height: 52px; border-radius: 14px; background-color: #0c0c0c; border: 2px solid #00ff00; display: flex; align-items: center; justify-content: center; color: #00ff00; font-size: 22px;">
+          ⚡
+        </div>
+        <p style="margin: 4px 0 0 0; color: #f5f5dc; font-size: 11px; font-weight: bold;">Hacker.exe</p>
+      </div>
+      <!-- 9. Hacker Clicker Minigame Window -->
+    <div class="window" id="gameApp" style="top: 42%; left: 52%; display: none; width: 360px;">
+      <div class="windowheader" id="gameAppheader">
+        <p class="headertext" style="margin-left: 12px; font-weight: bold; color: #00ff00;">StardustMiner.exe</p>
+        <div class="closebutton" id="gameAppclose" title="Close"></div>
+      </div>
+      <div style="background-color: #121212; margin: 8px; border-radius: 12px; padding: 18px; text-align: center; color: #00ff00; font-family: monospace;">
+        <p style="margin: 0 0 4px 0; font-size: 12px; color: #888;">System Stardust Collector</p>
+        <h2 id="stardustScore" style="font-size: 36px; margin: 10px 0; color: #00ffcc; text-shadow: 0 0 10px rgba(0,255,204,0.4);">0</h2>
+        <p style="font-size: 11px; color: #aaa; margin-bottom: 16px;">Stardust Mined</p>
+        <button id="mineBtn" style="background-color: #00ffcc; color: #0d0d0d; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: monospace; font-size: 14px; box-shadow: 0 0 12px rgba(0,255,204,0.3); transition: transform 0.1s;">⚡ MINE BLOCK</button>
+      </div>
+    </div>
         <!-- Code Editor Area -->
         <textarea id="codeEditorArea" readonly style="width: 100%; height: 160px; background-color: #121212; color: #00ffcc; border: 1px solid #333; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 12px; resize: none; outline: none; box-sizing: border-box;"></textarea>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">

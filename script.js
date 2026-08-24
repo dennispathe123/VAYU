@@ -273,6 +273,26 @@ runCodeBtn.addEventListener("click", function() {
     codeOutputStatus.style.color = "#00ff00";
   }, 600);
 });
+initializeWindow("gameApp", "gameAppheader", "gameAppclose");
+
+document.querySelector("#gameIcon").addEventListener("click", function() {
+  openWindow(document.querySelector("#gameApp"));
+});
+// --- 13. Stardust Miner Minigame Logic ---
+var stardustCount = 0;
+var stardustScoreDisplay = document.querySelector("#stardustScore");
+var mineBtn = document.querySelector("#mineBtn");
+
+mineBtn.addEventListener("click", function() {
+  stardustCount += 15; // Each click mines 15 stardust points
+  stardustScoreDisplay.innerHTML = stardustCount;
+  
+  // Quick click animation effect
+  mineBtn.style.transform = "scale(0.95)";
+  setTimeout(function() {
+    mineBtn.style.transform = "scale(1)";
+  }, 100);
+});
 
 for (let i = 0; i < content.length; i++) {
   addToSideBar(i);
