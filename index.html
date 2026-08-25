@@ -18,6 +18,48 @@
           Coding & Drawing
         </span>
       </div>
+      <!-- Video Player Icon -->
+      <div id="videoIcon" class="desktop-icon">
+        <div class="icon-badge" style="background: linear-gradient(135deg, #ff7f00, #ff0055); color: #fff;">
+          ▶
+        </div>
+        <p class="icon-label">V.A.Y.U. Stream</p>
+      </div>
+      <!-- Video Player App Window -->
+    <div class="window" id="videoApp" style="top: 35%; left: 42%; display: none; width: 540px;">
+      <div class="windowheader" id="videoAppheader">
+        <p class="headertext" style="color: var(--accent-primary);">StreamPlayer.app</p>
+        <div class="closebutton" id="videoAppclose" title="Close"></div>
+      </div>
+      <div style="background-color: rgba(12,12,12,0.95); margin: 8px; border-radius: 12px; padding: 14px; color: #f5f5dc;">
+        
+        <!-- Video Screen Container -->
+        <div style="position: relative; width: 100%; height: 260px; background-color: #000; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;">
+          <video id="osVideo" width="100%" height="100%" style="object-fit: cover;" poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe">
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+        </div>
+
+        <!-- Custom Controls Bar -->
+        <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+          <!-- Progress Bar -->
+          <input type="range" id="videoProgress" value="0" min="0" max="100" style="width: 100%; accent-color: var(--accent-primary); cursor: pointer;">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <button id="playVidBtn" class="btn-primary" style="padding: 6px 14px; font-size: 12px;">Play</button>
+              <button id="restartVidBtn" class="action-pill" style="padding: 6px 10px; font-size: 12px;">⏮</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 11px; color: #aaa;">Volume</span>
+              <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1" style="width: 80px; accent-color: var(--accent-secondary); cursor: pointer;">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
       
       <div style="display: flex; align-items: center; gap: 10px;">
         <button id="wallpaperBtn" class="pill action-pill">
